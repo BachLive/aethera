@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Release APK for RuStore
 on:
   workflow_dispatch:
   push:
@@ -15,10 +15,13 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build Standalone APK
+      - name: Build and Sign Release APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          PASS: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           mkdir -p www
-          cp -f index.html style.css numerology.js app.js icon-192.png icon-512.png manifest.json www/ 2>/dev/null || true
+          cp -f index.html privacy.html style.css numerology.js app.js icon.svg icon-192.png icon-512.png manifest.json www/ 2>/dev/null || true
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init AETHERA io.github.bachlive.aethera --web-dir=www
@@ -29,8 +32,12 @@ jobs:
             cp -f icon-512.png android/app/src/main/res/mipmap-$d/ic_launcher.png 2>/dev/null || true
             cp -f icon-512.png android/app/src/main/res/mipmap-$d/ic_launcher_round.png 2>/dev/null || true
           done
-          cd android && chmod +x gradlew && ./gradlew assembleDebug
+          cd android && chmod +x gradlew && ./gradlew assembleRelease && cd ..
+          echo "$KEYSTORE_B64" | base64 -d > aethera-release.jks
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk android/app/build/outputs/apk/release/app-release-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks aethera-release.jks --ks-key-alias aethera --ks-pass env:PASS --key-pass env:PASS --out android/app/build/outputs/apk/release/AETHERA-release.apk android/app/build/outputs/apk/release/app-release-aligned.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: AETHERA-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: AETHERA-Release-APK
+          path: android/app/build/outputs/apk/release/AETHERA-release.apk
