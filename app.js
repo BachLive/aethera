@@ -1286,3 +1286,6 @@ calculateAll = function() {
   origCalcStreak();
   updateStreakUI();
 };
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
