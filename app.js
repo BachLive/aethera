@@ -966,3 +966,14 @@ window.addEventListener("pointerdown", (e) => playStarTouch(e.clientX));
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+// --- 10. АВТОЗАПРОС GPS ПРИ СТАРТЕ И ЗАЩИТА ЗАПУСКА ---
+window.addEventListener("load", function() {
+  try {
+    if (typeof updateMoonHeader === "function") updateMoonHeader(new Date());
+    if (typeof requestUserGeo === "function") {
+      setTimeout(function() { requestUserGeo(); }, 600);
+    }
+  } catch (err) {
+    alert("Ошибка в коде: " + err.message);
+  }
+});
