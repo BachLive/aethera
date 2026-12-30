@@ -1289,3 +1289,10 @@ calculateAll = function() {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+// --- 14. ДОБРОВОЛЬНАЯ БЛАГОДАРНОСТЬ (BOOSTY / CLOUDTIPS) ---
+const GRATITUDE_URL = "https://" + "boosty.to";
+
+function openGratitude() {
+  if (typeof playMysticSparkle === "function") playMysticSparkle();
+  window.open(GRATITUDE_URL, "_blank", "noopener,noreferrer");
+}
