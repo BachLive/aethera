@@ -1,0 +1,23 @@
+name: Generate Signing Key
+on:
+  workflow_dispatch:
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Create Keystore
+        env:
+          PASS: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          keytool -genkeypair -v -keystore aethera-release.jks -alias aethera -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=AETHERA, OU=Dev, O=BachLive, L=Beloyarsky, S=Sverdlovsk, C=RU"
+          base64 -w 0 aethera-release.jks > keystore_base64.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aethera-signing-key
+          path: |
+            aethera-release.jks
+            keystore_base64.txt
