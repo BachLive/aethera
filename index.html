@@ -6,6 +6,9 @@
   <title>AETHERA — Оракул Судьбы и Нумерология</title>
   <meta name="theme-color" content="#06030e">
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -151,16 +154,17 @@
           </div>
         </div>
 
-        <div class="glass-card">
-        <div id="pro-today-card" class="glass-card hidden" style="border-color:var(--gold);background:linear-gradient(135deg, rgba(247,207,120,0.16), rgba(34,21,66,0.88));">
+                <div id="pro-today-card" class="glass-card hidden" style="border-color:var(--gold);background:linear-gradient(135deg, rgba(247,207,120,0.16), rgba(34,21,66,0.88));">
           <div class="cycle-tag">👑 PRO-анализ Рода и Времени рождения</div>
           <h3 id="pro-today-title">Родовой код и Асцендент</h3>
           <p id="pro-today-desc"></p>
         </div>
 
+        <div class="glass-card">
           <h3 id="day-greeting-head">📜 Суть сегодняшнего дня</h3>
           <p id="day-desc"></p>
         </div>
+
 
         <div class="grid-2">
           <div class="glass-card mini">
@@ -212,10 +216,10 @@
 
               <div class="glass-card ai-card">
           <div class="ai-head">
-            <h3>🔮 Личный разбор Оракула (ИИ)</h3>
+                       <h3>🔮 Личный разбор Оракула</h3>
             <button class="btn-outline" id="btn-ask-ai" onclick="askOracleAI()">Получить совет</button>
           </div>
-          <p id="ai-oracle-text" class="muted-text">Нажмите «Получить совет», чтобы нейросеть соединила вашу Психоматрицу, биоритмы, число Гуа и Аркан дня в личное послание.</p>
+          <p id="ai-oracle-text" class="muted-text">Нажмите «Получить совет», чтобы Оракул соединил вашу Психоматрицу, биоритмы, число Гуа и Аркан дня в личное послание.</p>
         </div>
         <div class="glass-card" style="text-align:center;">
           <span class="mini-lbl">🕊 Энергообмен со Вселенной</span>
@@ -356,7 +360,7 @@
       </div>
       <ul class="vip-list">
         <li>✦ Расчёт родового кода по Фамилии и Отчеству</li>
-        <li>✦ Учёт времени рождения в личном разборе ИИ</li>
+        <li>✦ Учёт времени рождения в личном разборе Оракула</li>
       </ul>
       <button class="btn-gold" onclick="applyProData()">✦ Применить PRO-данные</button>
     </div>

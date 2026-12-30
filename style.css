@@ -86,6 +86,7 @@ body {
 .birth-card, .glass-card, .welcome-box {
   position: relative;
   background: var(--card);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -314,7 +315,9 @@ body {
 .bottom-nav {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 480px;
-  background: rgba(10, 6, 22, 0.92); backdrop-filter: blur(18px);
+  background: rgba(10, 6, 22, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border-top: 1px solid rgba(247, 207, 120, 0.25);
   display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 4px;
   z-index: 20;
@@ -333,7 +336,10 @@ body {
 
 /* Модалка PRO */
 .modal-overlay {
-  position: fixed; inset: 0; background: rgba(4, 2, 12, 0.85); backdrop-filter: blur(6px);
+  position: fixed; inset: 0; background: rgba(4, 2, 12, 0.85);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+
   display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
 }
 .modal-box {

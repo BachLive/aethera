@@ -8,8 +8,15 @@ let userPlaceLabel = "";
 let selectedFocus = "money";
 let proData = { surname: "", maidenSurname: "", patronymic: "", birthTime: "" };
 
+function getLocalDateStr(dateObj = new Date()) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+  const d = String(dateObj.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 function initAetheraApp() {
-  const todayStr = new Date().toISOString().split("T").shift();
+  const todayStr = getLocalDateStr();
   const targetInp = document.getElementById("target-date");
   if (targetInp && !targetInp.value) targetInp.value = todayStr;
   updateMoonHeader(new Date());
@@ -319,10 +326,11 @@ function calculateAll() {
   let targetVal = document.getElementById("target-date").value;
 
   if (!birthVal) return alert("Пожалуйста, укажите вашу дату рождения ✨");
-  if (!targetVal) {
-    targetVal = new Date().toISOString().split("T").shift();
+   if (!targetVal) {
+    targetVal = getLocalDateStr();
     document.getElementById("target-date").value = targetVal;
   }
+
 
   const calc = computeNumerology(birthVal, targetVal, userName, gender);
   currentCalc = calc;
@@ -419,7 +427,7 @@ function calculateAll() {
   document.getElementById("lifepath-title").textContent = lpInfo.title;
   document.getElementById("lifepath-desc").textContent = lpInfo.desc;
 
-  const notes = new Array();
+  const detailsList = new Array();
   for (let i = 1; i <= 9; i++) {
     const cellEl = document.getElementById("pyth-" + i);
     const val = calc.pyth.cells[i];
@@ -427,14 +435,27 @@ function calculateAll() {
       cellEl.textContent = val || "○";
       cellEl.classList.toggle("empty", !val);
     }
-    if (PYTH_TRAITS[i]) {
-      if (val.length >= 3) notes.push(PYTH_TRAITS[i].strong);
-      else if (val.length === 0) notes.push(PYTH_TRAITS[i].weak);
+    const tr = PYTH_TRAITS[i];
+    if (tr) {
+      let levelText = tr.norm;
+      if (!val || val.length === 0) levelText = tr.empty;
+      else if (val.length >= 3) levelText = tr.strong;
+
+      const badgeVal = val || "○ (пусто)";
+      detailsList.push(
+        `<div style="background:rgba(10,6,24,0.55);border:1px solid rgba(247,207,120,0.18);border-radius:12px;padding:9px 11px;margin-top:8px;">` +
+        `<div style="color:var(--gold);font-weight:700;font-size:12.5px;margin-bottom:3px;">${tr.name} — <span>${badgeVal}</span></div>` +
+        `<div style="font-size:12.5px;line-height:1.45;color:#e8e0fa;">${levelText}</div>` +
+        `</div>`
+      );
     }
   }
-  const baseSummary = notes.slice(0, 2).join(" ") || "Ваша Психоматрица сбалансирована: энергии распределены гармонично.";
-  document.getElementById("pyth-summary").textContent =
-    baseSummary + " Значок «○» означает свободную зону: в этих сферах у вас нет жёстких врождённых ограничений, и вы развиваете их так, как захотите сами.";
+  const pythSumEl = document.getElementById("pyth-summary");
+  if (pythSumEl) {
+    pythSumEl.innerHTML =
+      `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Значок «○» означает свободную зону: в этих сферах нет жёстких врождённых рамок, и вы развиваете их по собственному выбору.</div>` +
+      detailsList.join("");
+  }
 
   if (calc.karmicDebt && KARMA_DEBT_DATA[calc.karmicDebt]) {
     document.getElementById("karma-badge").textContent = `Обнаружен кармический код: ${calc.karmicDebt}`;
@@ -707,7 +728,7 @@ function getStreakState() {
 
 function updateStreakUI() {
   const st = getStreakState();
-  const today = new Date().toISOString().split("T").shift();
+  const today = getLocalDateStr();
   const badge = document.getElementById("streak-badge");
   const btn = document.getElementById("btn-accept-energy");
   if (badge) badge.textContent = `🔥 Серия: ${st.count} дн.`;
@@ -718,8 +739,12 @@ function updateStreakUI() {
 }
 
 function acceptMorningEnergy() {
-  const today = new Date().toISOString().split("T").shift();
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split("T").shift();
+  const now = new Date();
+  const today = getLocalDateStr(now);
+  const yesterdayDate = new Date(now);
+  yesterdayDate.setDate(now.getDate() - 1);
+  const yesterday = getLocalDateStr(yesterdayDate);
+
   const st = getStreakState();
   if (st.lastDate === today) return alert("Вы уже приняли энергию сегодняшнего дня! Возвращайтесь завтра утром 🔥");
   const nextCount = st.lastDate === yesterday ? st.count + 1 : 1;
@@ -966,7 +991,7 @@ window.addEventListener("pointerdown", (e) => playStarTouch(e.clientX));
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
-// --- 10. АВТОЗАПРОС GPS ПРИ СТАРТЕ И ЗАЩИТА ЗАПУСКА ---
+// --- 10. АВТОЗАПРОС GPS ПРИ СТАРТЕ ---
 window.addEventListener("load", function() {
   try {
     if (typeof updateMoonHeader === "function") updateMoonHeader(new Date());
@@ -974,6 +999,6 @@ window.addEventListener("load", function() {
       setTimeout(function() { requestUserGeo(); }, 600);
     }
   } catch (err) {
-    alert("Ошибка в коде: " + err.message);
+    console.error("Ошибка инициализации AETHERA:", err);
   }
 });
