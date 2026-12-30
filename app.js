@@ -1,6 +1,7 @@
 // --- 1. НАСТРОЙКИ, СОХРАНЕНИЕ ПРОФИЛЯ И ЛУННЫЙ КАЛЕНДАРЬ ---
 const ORACLE_AI_URL = "https://" + "bdzvwupijykcnovetley.supabase.co/functions/v1/bach-ai";
-const GRATITUDE_URL = "https://" + "boosty.to";
+const GRATITUDE_URL = "https://" + "yoomoney.ru/to/4100119700670863";
+
 
 let currentCalc = null;
 let userCoords = null;
