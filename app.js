@@ -295,8 +295,8 @@ function calculateAll() {
   for (let i = 1; i <= 9; i++) {
     const cellEl = document.getElementById("pyth-" + i);
     const val = calc.pyth.cells[i];
-    if (cellEl) {
-      cellEl.textContent = val || "нет";
+        if (cellEl) {
+      cellEl.textContent = val || "○";
       cellEl.classList.toggle("empty", !val);
     }
     if (PYTH_TRAITS[i]) {
@@ -304,8 +304,9 @@ function calculateAll() {
       else if (val.length === 0) notes.push(PYTH_TRAITS[i].weak);
     }
   }
+  const baseSummary = notes.slice(0, 2).join(" ") || "Ваша Психоматрица сбалансирована: энергии распределены гармонично без резких перекосов.";
   document.getElementById("pyth-summary").textContent =
-    notes.slice(0, 2).join(" ") || "Ваша Психоматрица сбалансирована: энергии распределены гармонично без резких перекосов.";
+    baseSummary + " Значок «○» означает не отсутствие качества, а свободную зону: в этих сферах у вас нет жёстких кармических рамок, и вы развиваете их так, как захотите сами.";
 
   if (calc.karmicDebt && KARMA_DEBT_DATA[calc.karmicDebt]) {
     document.getElementById("karma-badge").textContent = `Обнаружен кармический код: ${calc.karmicDebt}`;
@@ -608,7 +609,7 @@ function getSunMinutes(dateObj, lat, lon) {
   return { sunriseMin: calcEvent(true), sunsetMin: calcEvent(false) };
 }
 
-function computePlanetaryPowerHour(targetStr, personalDay, guaNum) {
+function computePlanetaryPowerHour(targetStr, personalDay, guaNum, lifePath, dayArcana) {
   const dateObj = new Date(targetStr + "T12:00:00");
   const lat = userCoords ? userCoords.lat : 55.75;
   const lon = userCoords ? userCoords.lon : 37.61;
@@ -631,7 +632,18 @@ function computePlanetaryPowerHour(targetStr, personalDay, guaNum) {
     }
   }
 
-  const chosen = luckySlots.at((personalDay + guaNum) % luckySlots.length);
+  const seed = personalDay + guaNum + (lifePath || 1) + (dayArcana || 1);
+  const chosen = luckySlots.at(seed % luckySlots.length);
+
+  // Личный пик удачи внутри выбранного планетарного часа
+  const span = Math.max(18, chosen.eMin - chosen.sMin);
+  const peakLen = Math.min(24, Math.max(15, Math.round(span * 0.65)));
+  const maxShift = Math.max(0, span - peakLen);
+  const personalShift = maxShift > 0 ? (((lifePath || 1) * 7 + personalDay * 3 + guaNum) % (maxShift + 1)) : 0;
+
+  const pStart = chosen.sMin + personalShift;
+  const pEnd = pStart + peakLen;
+
   const fmt = (m) => {
     const hh = Math.floor((m % 1440) / 60);
     const mm = m % 60;
@@ -639,7 +651,7 @@ function computePlanetaryPowerHour(targetStr, personalDay, guaNum) {
   };
 
   return {
-    range: `${fmt(chosen.sMin)} — ${fmt(chosen.eMin)}`,
+    range: `${fmt(pStart)} — ${fmt(pEnd)}`,
     planet: chosen.planet,
     isGeo: Boolean(userCoords)
   };
@@ -651,7 +663,7 @@ calculateAll = function() {
   if (!currentCalc) return;
 
   // 1. Точные планетарные часы силы
-  const pHour = computePlanetaryPowerHour(currentCalc.targetStr, currentCalc.personalDay, currentCalc.guaNum);
+  const pHour = computePlanetaryPowerHour(currentCalc.targetStr, currentCalc.personalDay, currentCalc.guaNum, currentCalc.lifePath, currentCalc.dayArcana);
   currentCalc.powerHours = pHour.range;
   const phEl = document.getElementById("power-hour-val");
   const plEl = document.getElementById("power-planet-lbl");
