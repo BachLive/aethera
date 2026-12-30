@@ -709,7 +709,7 @@ function applyProData() {
 
   const vipBtn = document.querySelector(".vip-pill");
   if (vipBtn && (proData.surname || proData.patronymic || proData.birthTime)) {
-    vipBtn.textContent = "👑 PRO ✓";
+    vipBtn.textContent = "🧬 Код Рода ✓";
   }
   closeVipModal();
   if (currentCalc) calculateAll();
@@ -1112,7 +1112,7 @@ applyProData = function() {
 
   const vipBtn = document.querySelector(".vip-pill");
   if (vipBtn && (proData.surname || proData.patronymic || proData.birthTime || proData.maidenSurname)) {
-    vipBtn.textContent = "👑 PRO ✓";
+    vipBtn.textContent = ""🧬 Код Рода ✓";
   }
   const birthVal = document.getElementById("birth-date").value;
   if (!currentCalc && birthVal) calculateAll();
