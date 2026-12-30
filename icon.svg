@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="cosmos" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#431c85"/>
+      <stop offset="55%" stop-color="#170933"/>
+      <stop offset="100%" stop-color="#05020c"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4cc"/>
+      <stop offset="50%" stop-color="#f7cf78"/>
+      <stop offset="100%" stop-color="#b8781d"/>
+    </linearGradient>
+    <radialGradient id="orbGlow" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#f7cf78"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="115" fill="url(#cosmos)"/>
+
+  <!-- Внешние магические кольца -->
+  <circle cx="256" cy="256" r="212" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.55"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="4 8" opacity="0.7"/>
+
+  <!-- Сакральная геометрия (два пересекающихся треугольника) -->
+  <polygon points="256,84 405,342 107,342" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.32"/>
+  <polygon points="256,428 405,170 107,170" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.32"/>
+
+  <!-- Мистический золотой полумесяц -->
+  <path d="M 295 128 A 132 132 0 1 0 384 338 A 106 106 0 1 1 295 128 Z" fill="url(#goldGrad)" opacity="0.92"/>
+
+  <!-- Путеводная 8-лучевая звезда Оракула -->
+  <g transform="translate(278, 246)">
+    <path d="M 0 -105 L 18 -18 L 105 0 L 18 18 L 0 105 L -18 18 L -105 0 L -18 -18 Z" fill="url(#goldGrad)"/>
+    <path d="M -52 -52 L 0 -12 L 52 -52 L 12 0 L 52 52 L 0 12 L -52 52 L -12 0 Z" fill="url(#goldGrad)" opacity="0.8"/>
+    <circle cx="0" cy="0" r="16" fill="url(#orbGlow)"/>
+  </g>
+
+  <!-- Маленькие звёзды и искры -->
+  <path d="M 150 155 L 154 167 L 166 171 L 154 175 L 150 187 L 146 175 L 134 171 L 146 167 Z" fill="#fff2c6"/>
+  <path d="M 368 158 L 371 167 L 380 170 L 371 173 L 368 182 L 365 173 L 356 170 L 365 167 Z" fill="#f7cf78"/>
+  <path d="M 358 360 L 361 368 L 369 371 L 361 374 L 358 382 L 355 374 L 347 371 L 355 368 Z" fill="#fff2c6"/>
+  <circle cx="136" cy="276" r="3" fill="#f7cf78" opacity="0.85"/>
+  <circle cx="215" cy="112" r="2.5" fill="#ffffff" opacity="0.8"/>
+  <circle cx="235" cy="402" r="3" fill="#f7cf78" opacity="0.85"/>
+</svg>
+  

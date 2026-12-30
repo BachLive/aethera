@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AETHERA — Оракул Судьбы и Нумерология</title>
+  <meta name="theme-color" content="#06030e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars-bg"></div>
+  <div class="bg-moon"></div>
+  <div class="bg-clouds"></div>
+  <canvas id="cosmos-canvas"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+                <span class="brand-icon">
+          <svg viewBox="0 0 512 512">
+            <path d="M 295 128 A 132 132 0 1 0 384 338 A 106 106 0 1 1 295 128 Z" fill="#f7cf78"/>
+            <path d="M 278 141 L 296 228 L 383 246 L 296 264 L 278 351 L 260 264 L 173 246 L 260 228 Z" fill="#fff2c6"/>
+          </svg>
+        </span>
+
+        <div>
+          <div class="brand-title">AETHERA</div>
+          <div class="brand-sub" id="moon-header">Загрузка лунного цикла...</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" id="sound-btn" onclick="toggleSound()" title="Звук" style="background:rgba(247,207,120,0.14);border:1px solid rgba(247,207,120,0.35);color:var(--gold);border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;">🔊</button>
+        <div class="moon-orb" id="moon-orb" title="Фаза Луны"></div>
+        <button class="vip-pill" onclick="openVipModal()">👑 PRO</button>
+      </div>
+    </header>
+
+    <section class="birth-card">
+      <div class="input-row">
+        <div class="field">
+          <label>Ваше имя</label>
+          <input type="text" id="user-name" placeholder="Например: Мария">
+        </div>
+        <div class="field">
+          <label>Ваш пол</label>
+          <select id="user-gender">
+            <option value="female">♀ Женский</option>
+            <option value="male">♂ Мужской</option>
+          </select>
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="field">
+          <label>Дата рождения</label>
+          <input type="date" id="birth-date">
+        </div>
+        <div class="field">
+          <label>Прогноз на дату</label>
+          <input type="date" id="target-date">
+        </div>
+      </div>
+      <span class="focus-label">🎯 Главный фокус на сегодня:</span>
+      <div class="focus-row">
+        <button type="button" class="focus-pill active" onclick="setDayFocus('money', this)">💰 Деньги</button>
+        <button type="button" class="focus-pill" onclick="setDayFocus('love', this)">❤️ Любовь</button>
+        <button type="button" class="focus-pill" onclick="setDayFocus('energy', this)">⚡ Энергия</button>
+      </div>
+      <button class="btn-gold" onclick="calculateAll()">✦ Рассчитать мой код судьбы</button>
+    </section>
+
+    <div id="welcome-box" class="welcome-box">
+            <div class="live-emblem-wrap">
+        <svg viewBox="0 0 512 512">
+          <defs>
+            <radialGradient id="liveCosmos" cx="50%" cy="42%" r="62%">
+              <stop offset="0%" stop-color="#431c85"/>
+              <stop offset="55%" stop-color="#170933"/>
+              <stop offset="100%" stop-color="#05020c"/>
+            </radialGradient>
+            <linearGradient id="liveGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4cc"/>
+              <stop offset="50%" stop-color="#f7cf78"/>
+              <stop offset="100%" stop-color="#b8781d"/>
+            </linearGradient>
+            <radialGradient id="liveOrb" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="45%" stop-color="#f7cf78"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </radialGradient>
+          </defs>
+          <rect width="512" height="512" rx="115" fill="url(#liveCosmos)"/>
+          <g class="emblem-ring-spin">
+            <circle cx="256" cy="256" r="212" fill="none" stroke="url(#liveGold)" stroke-width="2" opacity="0.6"/>
+            <circle cx="256" cy="256" r="196" fill="none" stroke="url(#liveGold)" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.8"/>
+          </g>
+          <g class="emblem-ring-rev">
+            <polygon points="256,84 405,342 107,342" fill="none" stroke="url(#liveGold)" stroke-width="1.5" opacity="0.35"/>
+            <polygon points="256,428 405,170 107,170" fill="none" stroke="url(#liveGold)" stroke-width="1.5" opacity="0.35"/>
+          </g>
+          <path d="M 295 128 A 132 132 0 1 0 384 338 A 106 106 0 1 1 295 128 Z" fill="url(#liveGold)" opacity="0.95"/>
+          <g class="emblem-star-pulse">
+            <path d="M 278 141 L 296 228 L 383 246 L 296 264 L 278 351 L 260 264 L 173 246 L 260 228 Z" fill="url(#liveGold)"/>
+            <path d="M 226 194 L 278 234 L 330 194 L 290 246 L 330 298 L 278 258 L 226 298 L 266 246 Z" fill="url(#liveGold)" opacity="0.85"/>
+            <circle cx="278" cy="246" r="16" fill="url(#liveOrb)"/>
+          </g>
+          <path class="emblem-twinkle" d="M 150 155 L 154 167 L 166 171 L 154 175 L 150 187 L 146 175 L 134 171 L 146 167 Z" fill="#fff2c6"/>
+          <path class="emblem-twinkle-delay" d="M 368 158 L 371 167 L 380 170 L 371 173 L 368 182 L 365 173 L 356 170 L 365 167 Z" fill="#f7cf78"/>
+          <path class="emblem-twinkle" d="M 358 360 L 361 368 L 369 371 L 361 374 L 358 382 L 355 374 L 347 371 L 355 368 Z" fill="#fff2c6"/>
+        </svg>
+      </div>
+
+      <h2>Узнайте код вашего дня</h2>
+      <p>Укажите имя, пол и дату рождения, чтобы получить расчёт по Психоматрице Пифагора, 22 Арканам Матрицы Судьбы, числу Гуа и биоритмам.</p>
+    </div>
+
+    <main id="main-content" class="hidden">
+      <section id="tab-today" class="tab-pane">
+        <div class="hero-arcana">
+          <div class="arcana-badge" id="day-num-badge">День 1</div>
+          <h1 id="day-arcana-title">Аркан Мага</h1>
+          <p class="arcana-motto" id="day-motto">Время смелых начинаний</p>
+          <div class="meters">
+            <div class="meter">
+              <span>⚡ Энергия</span>
+              <strong id="m-energy">88%</strong>
+              <div class="meter-bar"><div class="meter-fill" id="bar-energy"></div></div>
+            </div>
+            <div class="meter">
+              <span>💰 Финансы</span>
+              <strong id="m-money">75%</strong>
+              <div class="meter-bar"><div class="meter-fill" id="bar-money"></div></div>
+            </div>
+            <div class="meter">
+              <span>❤️ Любовь</span>
+              <strong id="m-love">92%</strong>
+              <div class="meter-bar"><div class="meter-fill" id="bar-love"></div></div>
+            </div>
+          </div>
+        </div>
+
+              <div class="power-hour-box" style="flex-direction:column;align-items:stretch;gap:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span>⏳ Ваши часы силы сегодня:</span>
+            <strong id="power-hour-val">11:20 — 13:40</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);">
+            <span id="power-planet-lbl">🪐 Планетарный час Юпитера</span>
+            <button type="button" id="geo-btn" onclick="requestUserGeo()" style="background:none;border:none;color:var(--gold);font-size:11.5px;font-weight:700;cursor:pointer;text-decoration:underline;">📍 Уточнить по GPS</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+        <div id="pro-today-card" class="glass-card hidden" style="border-color:var(--gold);background:linear-gradient(135deg, rgba(247,207,120,0.16), rgba(34,21,66,0.88));">
+          <div class="cycle-tag">👑 PRO-анализ Рода и Времени рождения</div>
+          <h3 id="pro-today-title">Родовой код и Асцендент</h3>
+          <p id="pro-today-desc"></p>
+        </div>
+
+          <h3 id="day-greeting-head">📜 Суть сегодняшнего дня</h3>
+          <p id="day-desc"></p>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card mini">
+            <span class="mini-lbl">✅ Благоприятно</span>
+            <p id="day-do"></p>
+          </div>
+          <div class="glass-card mini">
+            <span class="mini-lbl">⚠️ Остерегаться</span>
+            <p id="day-avoid"></p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="cycle-tag" id="bio-lived-days">Биоритмы на день</div>
+          <h3>🧬 Личные биоритмы</h3>
+          <div class="bio-list">
+            <div>
+              <div class="bio-item-head"><span>💪 Физический контур (23 дня)</span><strong id="bio-phys-val">50%</strong></div>
+              <div class="bio-track"><div class="bio-fill bio-phys" id="bio-phys-bar"></div></div>
+            </div>
+            <div>
+              <div class="bio-item-head"><span>💗 Эмоциональный контур (28 дней)</span><strong id="bio-emot-val">50%</strong></div>
+              <div class="bio-track"><div class="bio-fill bio-emot" id="bio-emot-bar"></div></div>
+            </div>
+            <div>
+              <div class="bio-item-head"><span>🧠 Интеллектуальный контур (33 дня)</span><strong id="bio-intl-val">50%</strong></div>
+              <div class="bio-track"><div class="bio-fill bio-intl" id="bio-intl-bar"></div></div>
+            </div>
+          </div>
+          <p id="bio-summary" class="muted-text" style="margin-top:10px;"></p>
+        </div>
+
+        <div class="glass-card talismans">
+          <div><span>🎨 Цвет дня</span><strong id="day-color">Золотой</strong></div>
+          <div><span>💎 Камень</span><strong id="day-stone">Цитрин</strong></div>
+          <div><span>🔢 Число удачи</span><strong id="day-lucky">7</strong></div>
+        </div>
+        <div class="glass-card affirmation-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="mini-lbl" style="margin-bottom:0;">✨ Настройка на утро</span>
+            <span id="streak-badge" style="font-size:11.5px;font-weight:700;color:var(--gold);background:rgba(10,6,24,0.6);padding:3px 9px;border-radius:12px;">🔥 Серия: 0 дн.</span>
+          </div>
+          <p id="day-affirmation" class="affirmation-text" style="margin-bottom:12px;"></p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" class="btn-outline" id="btn-accept-energy" onclick="acceptMorningEnergy()" style="width:100%;">✨ Принять энергию</button>
+            <button type="button" class="btn-outline" onclick="shareForecast()" style="width:100%;">📤 Поделиться</button>
+          </div>
+        </div>
+
+              <div class="glass-card ai-card">
+          <div class="ai-head">
+            <h3>🔮 Личный разбор Оракула (ИИ)</h3>
+            <button class="btn-outline" id="btn-ask-ai" onclick="askOracleAI()">Получить совет</button>
+          </div>
+          <p id="ai-oracle-text" class="muted-text">Нажмите «Получить совет», чтобы нейросеть соединила вашу Психоматрицу, биоритмы, число Гуа и Аркан дня в личное послание.</p>
+        </div>
+      </section>
+      <section id="tab-cycle" class="tab-pane hidden">
+        <div class="glass-card">
+          <div class="cycle-tag" id="month-badge">Персональный месяц</div>
+          <h3 id="month-title"></h3>
+          <p id="month-desc"></p>
+        </div>
+        <div class="glass-card">
+          <div class="cycle-tag" id="year-badge">Персональный год</div>
+          <h3 id="year-title"></h3>
+          <p id="year-desc"></p>
+        </div>
+      </section>
+
+      <section id="tab-matrix" class="tab-pane hidden">
+        <div class="glass-card">
+          <div class="cycle-tag" id="lifepath-badge">Число Жизненного Пути</div>
+          <h3 id="lifepath-title"></h3>
+          <p id="lifepath-desc"></p>
+        </div>
+
+        <div class="glass-card">
+          <div class="cycle-tag">Квадрат Пифагора</div>
+          <h3>🔢 Ваша Психоматрица (3×3)</h3>
+          <div class="pyth-grid">
+            <div class="pyth-cell"><span class="pyth-lbl">1 • Характер</span><span class="pyth-val" id="pyth-1">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">4 • Здоровье</span><span class="pyth-val" id="pyth-4">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">7 • Удача</span><span class="pyth-val" id="pyth-7">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">2 • Энергия</span><span class="pyth-val" id="pyth-2">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">5 • Логика</span><span class="pyth-val" id="pyth-5">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">8 • Долг</span><span class="pyth-val" id="pyth-8">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">3 • Интерес</span><span class="pyth-val" id="pyth-3">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">6 • Труд</span><span class="pyth-val" id="pyth-6">—</span></div>
+            <div class="pyth-cell"><span class="pyth-lbl">9 • Память</span><span class="pyth-val" id="pyth-9">—</span></div>
+          </div>
+          <p id="pyth-summary"></p>
+        </div>
+
+        <div class="glass-card karma-box">
+          <div class="cycle-tag" id="karma-badge">Кармический узел</div>
+          <h3 id="karma-title">Урок души и теневая сторона</h3>
+          <p id="karma-desc"></p>
+        </div>
+
+        <div class="glass-card">
+          <div class="cycle-tag" id="name-code-badge">Вибрация имени</div>
+          <h3 id="name-code-title">Код Имени и Души</h3>
+          <div class="talismans" style="margin:10px 0;">
+            <div><span>🗣 Имя</span><strong id="val-name-num">—</strong></div>
+            <div><span>💫 Душа</span><strong id="val-soul-num">—</strong></div>
+            <div><span>🎭 Личность</span><strong id="val-pers-num">—</strong></div>
+          </div>
+          <p id="name-code-desc"></p>
+        </div>
+
+        <div class="glass-card">
+          <div class="cycle-tag" id="gua-badge">Восточный код Гуа</div>
+          <h3 id="gua-title">Стихия и Денежный код</h3>
+          <p id="gua-desc" style="margin-bottom:8px;"></p>
+          <div class="money-box">
+            <span>💰 Ваш личный денежный код:</span>
+            <strong id="money-code-val">7749</strong>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3>💞 Совместимость по датам</h3>
+          <div class="field" style="margin:10px 0;">
+            <label>Дата рождения партнёра</label>
+            <input type="date" id="partner-date">
+          </div>
+          <button class="btn-gold" onclick="calculateCompatibility()">Проверить союз</button>
+          <div id="compat-result" class="compat-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="tab-card" class="tab-pane hidden">
+        <div class="tarot-wrap">
+          <p class="muted-text" style="text-align:center;margin-bottom:14px;">Сосредоточьтесь на своём вопросе и коснитесь карты</p>
+          <div class="tarot-card" id="tarot-card" onclick="flipDailyCard()">
+            <div class="tarot-inner">
+              <div class="tarot-front">
+                <div class="tarot-pattern">✦ ☽ ✦<br><span>AETHERA</span><br>✦ ☀ ✦</div>
+              </div>
+              <div class="tarot-back">
+                <div class="tarot-num" id="tc-num">I</div>
+                <h3 id="tc-name">Маг</h3>
+                <p id="tc-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchTab('today', this)"><span>🌙</span>Сегодня</button>
+      <button class="nav-btn" onclick="switchTab('cycle', this)"><span>📅</span>Месяц / Год</button>
+      <button class="nav-btn" onclick="switchTab('matrix', this)"><span>🔮</span>Судьба и Коды</button>
+      <button class="nav-btn" onclick="switchTab('card', this)"><span>🃏</span>Карта дня</button>
+    </nav>
+  </div>
+
+   <div id="vip-modal" class="modal-overlay hidden" onclick="closeVipModal(event)">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span>👑 AETHERA PRO • Глубокий код</span>
+        <button onclick="closeVipModal()">✕</button>
+      </div>
+      <h3>Родовой код и Асцендент</h3>
+      <p class="muted-text" style="margin-bottom:10px;">Укажите дополнительные данные для расчёта силы рода и точного времени рождения:</p>
+      <div class="pro-grid">
+        <div class="field">
+          <label>Фамилия</label>
+          <input type="text" id="pro-surname" placeholder="Иванова">
+        </div>
+        <div class="field">
+          <label>Отчество</label>
+          <input type="text" id="pro-patronymic" placeholder="Александровна">
+        </div>
+      </div>
+            <div class="pro-grid" style="margin-bottom:14px;">
+        <div class="field">
+          <label>Фамилия при рождении</label>
+          <input type="text" id="pro-maiden-surname" placeholder="Если менялась">
+        </div>
+        <div class="field">
+          <label>Время рождения</label>
+          <input type="time" id="pro-birthtime">
+        </div>
+      </div>
+      <ul class="vip-list">
+        <li>✦ Расчёт родового кода по Фамилии и Отчеству</li>
+        <li>✦ Учёт времени рождения в личном разборе ИИ</li>
+      </ul>
+      <button class="btn-gold" onclick="applyProData()">✦ Применить PRO-данные</button>
+    </div>
+  </div>
+
+  <script src="numerology.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

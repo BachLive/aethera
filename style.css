@@ -1,0 +1,630 @@
+:root {
+  --bg: #06030e;
+  --card: rgba(24, 15, 48, 0.72);
+  --card-strong: rgba(34, 21, 66, 0.88);
+  --border: rgba(245, 197, 101, 0.26);
+  --gold: #f7cf78;
+  --gold-deep: #c88a2e;
+  --violet: #a855f7;
+  --text: #f7f2ff;
+  --muted: #b0a2cf;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Живой звёздный космос и туманности */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(1.5px 1.5px at 18% 22%, rgba(255, 245, 210, 0.85), transparent),
+    radial-gradient(1px 1px at 72% 14%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 42% 38%, rgba(247, 207, 120, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 85% 58%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 26% 74%, rgba(247, 207, 120, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 63% 84%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.28), transparent 55%),
+    radial-gradient(circle at 85% 85%, rgba(245, 197, 101, 0.14), transparent 50%),
+    linear-gradient(180deg, #05020c 0%, #120926 50%, #080414 100%);
+  animation: pulseSky 8s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+@keyframes pulseSky {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.03); }
+}
+
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 14px 96px;
+}
+
+.hidden { display: none !important; }
+
+/* Шапка */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-icon {
+  width: 42px; height: 42px; border-radius: 14px;
+  background: radial-gradient(circle at 30% 30%, #3b1d72, #120826);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(247, 207, 120, 0.35), inset 0 0 10px rgba(247, 207, 120, 0.2);
+}
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700; letter-spacing: 3px; font-size: 18px;
+  background: linear-gradient(90deg, #fff3cf, #f7cf78, #d49635);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+.vip-pill {
+  background: linear-gradient(135deg, #ffe29a, #d9972e);
+  color: #1b0f02; font-weight: 800; font-size: 12px; letter-spacing: 0.5px;
+  border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 22px; padding: 8px 15px; cursor: pointer;
+  box-shadow: 0 4px 18px rgba(245, 197, 101, 0.4);
+}
+
+/* Карточки с золотым свечением */
+.birth-card, .glass-card, .welcome-box {
+  position: relative;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 11px; }
+.field label { display: block; font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.4px; margin-bottom: 5px; }
+.field input, .field select {
+  width: 100%; background: rgba(9, 5, 20, 0.88); color: var(--text);
+  border: 1px solid rgba(247, 207, 120, 0.25); border-radius: 13px;
+  padding: 10px 11px; font-size: 13.5px; color-scheme: dark;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus, .field select:focus {
+  outline: none; border-color: var(--gold); box-shadow: 0 0 12px rgba(247, 207, 120, 0.25);
+}
+
+.btn-gold {
+  width: 100%; padding: 13px; border: none; border-radius: 15px;
+  background: linear-gradient(135deg, #ffe094 0%, #e5a93c 50%, #c48120 100%);
+  color: #190d01; font-weight: 800; font-size: 14.5px; letter-spacing: 0.3px; cursor: pointer;
+  box-shadow: 0 6px 22px rgba(245, 197, 101, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.btn-gold:active { transform: scale(0.98); }
+
+.btn-outline {
+  background: linear-gradient(135deg, rgba(247, 207, 120, 0.18), rgba(168, 85, 247, 0.18));
+  color: var(--gold); border: 1px solid var(--gold); border-radius: 13px;
+  padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+  box-shadow: 0 0 12px rgba(247, 207, 120, 0.18);
+}
+
+/* Приветственный магический шар */
+.welcome-box { text-align: center; padding: 38px 20px; margin-top: 8px; }
+.oracle-orb {
+  font-size: 62px; margin-bottom: 14px; display: inline-block;
+  filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.85));
+  animation: floatOrb 3.5s ease-in-out infinite;
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.welcome-box h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--gold); font-size: 22px; margin-bottom: 10px;
+}
+.welcome-box p { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+/* Главный блок дня с вращающимся сакральным кругом */
+.hero-arcana {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 22px 16px;
+  border-radius: 24px;
+  margin-bottom: 14px;
+  background: radial-gradient(circle at 50% 0%, rgba(126, 58, 242, 0.55), rgba(20, 11, 42, 0.94));
+  border: 1px solid rgba(247, 207, 120, 0.52);
+  box-shadow: 0 12px 34px rgba(88, 28, 135, 0.45), inset 0 0 24px rgba(247, 207, 120, 0.12);
+}
+
+.hero-arcana::before {
+  content: "✦ ☽ ☀ ✧ ✦ ☾ ☀ ✧";
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  border-radius: 50%;
+  border: 1px dashed rgba(247, 207, 120, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(247, 207, 120, 0.2);
+  font-size: 14px;
+  letter-spacing: 8px;
+  animation: spinMandala 28s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinMandala {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.arcana-badge {
+  position: relative;
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(247, 207, 120, 0.16);
+  border: 1px solid rgba(247, 207, 120, 0.4);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.hero-arcana h1 {
+  position: relative;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(247, 207, 120, 0.35);
+  margin-bottom: 5px;
+}
+
+.arcana-motto {
+  position: relative;
+  font-size: 13.5px;
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.meters {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.meter {
+  background: rgba(8, 4, 19, 0.68);
+  border-radius: 15px;
+  padding: 10px 6px;
+  border: 1px solid rgba(247, 207, 120, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.meter span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.meter strong { font-size: 16px; color: var(--gold); text-shadow: 0 0 10px rgba(247, 207, 120, 0.35); }
+
+.glass-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16.5px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.glass-card p { font-size: 13.5px; line-height: 1.6; color: #efe8fc; }
+.muted-text { color: var(--muted) !important; font-size: 13px !important; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mini-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+
+.talismans { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 6px; }
+.talismans span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+.talismans strong { font-size: 13.5px; color: var(--gold); }
+
+.affirmation-card {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(247, 207, 120, 0.14));
+  border-color: rgba(247, 207, 120, 0.42);
+}
+.affirmation-text { font-style: italic; font-weight: 600; color: #fff !important; }
+
+.ai-card { border-color: rgba(168, 85, 247, 0.45); }
+.ai-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ai-head h3 { margin-bottom: 0; }
+
+.cycle-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; color: var(--gold);
+  background: rgba(247, 207, 120, 0.14); border: 1px solid rgba(247, 207, 120, 0.28);
+  padding: 3px 10px; border-radius: 10px; margin-bottom: 7px;
+}
+
+.money-box {
+  display: flex; justify-content: space-between; align-items: center;
+  background: linear-gradient(135deg, rgba(247, 207, 120, 0.2), rgba(168, 85, 247, 0.18));
+  border: 1px solid var(--gold); border-radius: 15px;
+  padding: 11px 14px; margin-top: 10px;
+  box-shadow: 0 0 18px rgba(247, 207, 120, 0.16);
+}
+.money-box span { font-size: 12.5px; color: #f7f2ff; }
+.money-box strong { font-size: 19px; letter-spacing: 3px; color: var(--gold); text-shadow: 0 0 10px rgba(247, 207, 120, 0.4); }
+
+.compat-box {
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid rgba(247, 207, 120, 0.22);
+}
+
+/* Объёмная 3D Карта дня */
+.tarot-wrap { display: flex; flex-direction: column; align-items: center; padding: 12px 0; }
+.tarot-card { width: 260px; height: 390px; perspective: 1100px; cursor: pointer; }
+.tarot-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d;
+}
+.tarot-card.flipped .tarot-inner { transform: rotateY(180deg); }
+.tarot-front, .tarot-back {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: 24px; border: 2px solid var(--gold);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 22px; text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(247, 207, 120, 0.22);
+}
+.tarot-front {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.32), transparent 65%),
+    linear-gradient(160deg, #24104a 0%, #0b0518 100%);
+}
+.tarot-pattern {
+  width: 100%; height: 100%;
+  border: 1px solid rgba(247, 207, 120, 0.55); border-radius: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--gold); font-family: Georgia, serif; font-size: 19px; letter-spacing: 4px; line-height: 2.2;
+  box-shadow: inset 0 0 20px rgba(247, 207, 120, 0.14);
+}
+.tarot-back {
+  background: radial-gradient(circle at 50% 15%, #2d1659, #0b0618 85%);
+  transform: rotateY(180deg);
+}
+.tarot-num {
+  font-family: Georgia, serif; font-size: 30px; font-weight: 700;
+  color: var(--gold); margin-bottom: 8px;
+  text-shadow: 0 0 14px rgba(247, 207, 120, 0.5);
+}
+.tarot-back h3 { font-family: Georgia, serif; font-size: 20px; color: #fff; margin-bottom: 12px; }
+.tarot-back p { font-size: 13.5px; line-height: 1.55; color: #e8e0fa; }
+
+/* Стеклянная нижняя навигация */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  background: rgba(10, 6, 22, 0.92); backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(247, 207, 120, 0.25);
+  display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 4px;
+  z-index: 20;
+}
+.nav-btn {
+  background: none; border: none; color: var(--muted);
+  font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 5px; border-radius: 12px; cursor: pointer; transition: all 0.2s;
+}
+.nav-btn span { font-size: 19px; transition: transform 0.2s; }
+.nav-btn.active {
+  color: var(--gold); font-weight: 700;
+  background: rgba(247, 207, 120, 0.1);
+}
+.nav-btn.active span { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(247, 207, 120, 0.6)); }
+
+/* Модалка PRO */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(4, 2, 12, 0.85); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+}
+.modal-box {
+  background: linear-gradient(170deg, #1f123d, #0e0720);
+  border: 1px solid var(--gold); border-radius: 24px;
+  padding: 20px; width: 100%; max-width: 380px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 28px rgba(247, 207, 120, 0.22);
+}
+.modal-top { display: flex; justify-content: space-between; align-items: center; color: var(--gold); font-weight: 800; margin-bottom: 12px; }
+.modal-top button { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+.modal-box h3 { font-family: Georgia, serif; font-size: 20px; margin-bottom: 12px; color: #fff; }
+.vip-list { list-style: none; margin-bottom: 18px; }
+.vip-list li { font-size: 13.5px; color: #ece5fa; margin-bottom: 9px; line-height: 1.45; }
+/* Живой холст со звёздами и золотыми искрами */
+#cosmos-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* Объёмная сфера фазы Луны в шапке */
+.moon-orb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fffbe6, #f7cf78 55%, #6b4c1e 100%);
+  box-shadow: 0 0 14px rgba(247, 207, 120, 0.65), inset -6px -2px 10px rgba(10, 5, 24, 0.85);
+  flex-shrink: 0;
+}
+
+/* Светящиеся полоски внутри показателей дня */
+.meter-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #a855f7, #f7cf78);
+  box-shadow: 0 0 8px rgba(247, 207, 120, 0.7);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Золотое переливающееся свечение на главной кнопке */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: rotate(25deg);
+  animation: btnShimmer 4s infinite;
+}
+
+@keyframes btnShimmer {
+  0% { left: -60%; }
+  35%, 100% { left: 130%; }
+}
+/* Часы силы на сегодня */
+.power-hour-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(247, 207, 120, 0.16));
+  border: 1px solid rgba(247, 207, 120, 0.45);
+  border-radius: 15px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+}
+.power-hour-box span { font-size: 12.5px; color: #f7f2ff; }
+.power-hour-box strong { font-size: 15px; color: var(--gold); letter-spacing: 0.5px; }
+
+/* Точные биоритмы */
+.bio-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.bio-item-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+.bio-item-head span { color: var(--muted); }
+.bio-item-head strong { color: var(--gold); }
+.bio-track {
+  width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px; overflow: hidden;
+}
+.bio-fill {
+  height: 100%; border-radius: 6px;
+  transition: width 0.8s ease;
+}
+.bio-phys { background: linear-gradient(90deg, #ef4444, #f97316); }
+.bio-emot { background: linear-gradient(90deg, #ec4899, #a855f7); }
+.bio-intl { background: linear-gradient(90deg, #3b82f6, #38bdf8); }
+
+/* Квадрат Пифагора (Психоматрица 3x3) */
+.pyth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.pyth-cell {
+  background: rgba(10, 6, 24, 0.85);
+  border: 1px solid rgba(247, 207, 120, 0.28);
+  border-radius: 14px;
+  padding: 10px 6px;
+  text-align: center;
+  box-shadow: inset 0 0 12px rgba(168, 85, 247, 0.12);
+}
+.pyth-lbl { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+.pyth-val {
+  display: block; font-family: Georgia, serif; font-size: 17px; font-weight: 700;
+  color: var(--gold); letter-spacing: 1px;
+}
+.pyth-val.empty { color: rgba(255, 255, 255, 0.28); }
+
+/* Кармический долг */
+.karma-box {
+  background: linear-gradient(135deg, rgba(190, 24, 93, 0.22), rgba(24, 15, 48, 0.88));
+  border: 1px solid rgba(244, 114, 182, 0.45);
+}
+/* Выбор фокуса дня (Деньги / Любовь / Энергия) */
+.focus-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.focus-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.focus-pill {
+  background: rgba(10, 6, 24, 0.85);
+  color: var(--muted);
+  border: 1px solid rgba(247, 207, 120, 0.22);
+  border-radius: 12px;
+  padding: 8px 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.focus-pill.active {
+  background: linear-gradient(135deg, rgba(247, 207, 120, 0.24), rgba(168, 85, 247, 0.28));
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(247, 207, 120, 0.25);
+}
+
+/* Поля внутри PRO-анкеты */
+.pro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+/* Живой мистический логотип в шапке и на главном экране */
+.brand-icon {
+  overflow: hidden;
+  padding: 3px;
+}
+.brand-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.live-emblem-wrap {
+  width: 126px;
+  height: 126px;
+  margin: 0 auto 14px;
+  border-radius: 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.55), 0 0 18px rgba(247, 207, 120, 0.35);
+  animation: floatOrb 3.8s ease-in-out infinite;
+}
+.live-emblem-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.live-emblem-wrap::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 248, 220, 0.45), transparent);
+  transform: rotate(25deg);
+  animation: btnShimmer 3.6s infinite;
+  pointer-events: none;
+}
+
+.emblem-ring-spin {
+  transform-origin: 256px 256px;
+  animation: spinMandala 26s linear infinite;
+}
+.emblem-ring-rev {
+  transform-origin: 256px 256px;
+  animation: spinReverse 34s linear infinite;
+}
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.emblem-star-pulse {
+  transform-origin: 278px 246px;
+  animation: starPulse 2.8s ease-in-out infinite alternate;
+}
+@keyframes starPulse {
+  0% { transform: scale(0.95); filter: brightness(0.95); }
+  100% { transform: scale(1.06); filter: brightness(1.2); }
+}
+
+.emblem-twinkle {
+  animation: twinkleStar 2s ease-in-out infinite alternate;
+}
+.emblem-twinkle-delay {
+  animation: twinkleStar 2.4s ease-in-out 1s infinite alternate;
+}
+@keyframes twinkleStar {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+/* Большая сияющая Луна на заднем фоне */
+.bg-moon {
+  position: fixed;
+  top: 56px;
+  right: 8%;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 250, 230, 0.34), rgba(247, 207, 120, 0.14) 55%, transparent 72%),
+    radial-gradient(circle at 62% 45%, rgba(168, 85, 247, 0.14) 0%, transparent 25%),
+    radial-gradient(circle at 30% 65%, rgba(120, 90, 160, 0.15) 0%, transparent 20%);
+  box-shadow: 0 0 65px rgba(247, 207, 120, 0.2), 0 0 115px rgba(168, 85, 247, 0.24);
+  pointer-events: none;
+  z-index: 0;
+  animation: moonFloat 10s ease-in-out infinite alternate;
+}
+
+@keyframes moonFloat {
+  0% { transform: translateY(0) scale(1); opacity: 0.85; }
+  100% { transform: translateY(-10px) scale(1.04); opacity: 1; }
+}
+
+/* Плывущие ночные облака и туманность */
+.bg-clouds {
+  position: fixed;
+  inset: -20%;
+  width: 140%;
+  height: 140%;
+  background:
+    radial-gradient(ellipse 38% 18% at 22% 28%, rgba(139, 92, 246, 0.18), transparent 70%),
+    radial-gradient(ellipse 45% 22% at 75% 42%, rgba(99, 102, 241, 0.15), transparent 72%),
+    radial-gradient(ellipse 42% 20% at 35% 68%, rgba(168, 85, 247, 0.14), transparent 70%),
+    radial-gradient(ellipse 35% 16% at 80% 82%, rgba(247, 207, 120, 0.09), transparent 68%);
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+  animation: driftClouds 22s ease-in-out infinite alternate;
+}
+
+@keyframes driftClouds {
+  0% { transform: translate(-3%, -1%) scale(1); }
+  100% { transform: translate(3%, 2%) scale(1.05); }
+}
