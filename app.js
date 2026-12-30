@@ -1,4 +1,4 @@
-// --- 1. НАСТРОЙКИ И ЛУННЫЙ КАЛЕНДАРЬ ---
+// --- 1. НАСТРОЙКИ, СОХРАНЕНИЕ ПРОФИЛЯ И ЛУННЫЙ КАЛЕНДАРЬ ---
 const ORACLE_AI_URL = "https://" + "bdzvwupijykcnovetley.supabase.co/functions/v1/bach-ai";
 const GRATITUDE_URL = "https://" + "boosty.to";
 
@@ -15,12 +15,67 @@ function getLocalDateStr(dateObj = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
+function saveUserProfile() {
+  try {
+    const profile = {
+      userName: (document.getElementById("user-name")?.value || "").trim(),
+      gender: document.getElementById("user-gender")?.value || "female",
+      birthDate: document.getElementById("birth-date")?.value || "",
+      selectedFocus: selectedFocus,
+      proData: proData
+    };
+    localStorage.setItem("aethera_profile", JSON.stringify(profile));
+  } catch (e) {}
+}
+
+function loadUserProfile() {
+  try {
+    const raw = localStorage.getItem("aethera_profile");
+    if (!raw) return;
+    const p = JSON.parse(raw);
+
+    if (p.userName && document.getElementById("user-name")) {
+      document.getElementById("user-name").value = p.userName;
+    }
+    if (p.gender && document.getElementById("user-gender")) {
+      document.getElementById("user-gender").value = p.gender;
+    }
+    if (p.birthDate && document.getElementById("birth-date")) {
+      document.getElementById("birth-date").value = p.birthDate;
+    }
+    if (p.selectedFocus) {
+      selectedFocus = p.selectedFocus;
+      document.querySelectorAll(".focus-pill").forEach((btn) => {
+        const isMatch = btn.getAttribute("onclick")?.includes(`'${selectedFocus}'`);
+        btn.classList.toggle("active", Boolean(isMatch));
+      });
+    }
+    if (p.proData) {
+      proData = Object.assign({ surname: "", maidenSurname: "", patronymic: "", birthTime: "" }, p.proData);
+      if (document.getElementById("pro-surname")) document.getElementById("pro-surname").value = proData.surname;
+      if (document.getElementById("pro-patronymic")) document.getElementById("pro-patronymic").value = proData.patronymic;
+      if (document.getElementById("pro-maiden-surname")) document.getElementById("pro-maiden-surname").value = proData.maidenSurname;
+      if (document.getElementById("pro-birthtime")) document.getElementById("pro-birthtime").value = proData.birthTime;
+
+      const vipBtn = document.querySelector(".vip-pill");
+      if (vipBtn && (proData.surname || proData.patronymic || proData.birthTime || proData.maidenSurname)) {
+        vipBtn.textContent = "🧬 Код Рода ✓";
+      }
+    }
+
+    if (p.birthDate) {
+      calculateAll();
+    }
+  } catch (e) {}
+}
+
 function initAetheraApp() {
   const todayStr = getLocalDateStr();
   const targetInp = document.getElementById("target-date");
   if (targetInp && !targetInp.value) targetInp.value = todayStr;
   updateMoonHeader(new Date());
   updateStreakUI();
+  loadUserProfile();
 }
 
 if (document.readyState === "loading") {
@@ -28,7 +83,6 @@ if (document.readyState === "loading") {
 } else {
   initAetheraApp();
 }
-
 function getMoonInfo(dateObj) {
   const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
   const synodicMonth = 29.530588853 * 86400000;
@@ -169,7 +223,6 @@ function computeBiorhythms(birthStr, targetStr) {
 
   return { daysLived, phys, emot, intl };
 }
-
 function getSunMinutes(dateObj, lat, lon) {
   const start = new Date(dateObj.getFullYear(), 0, 0);
   const dayOfYear = Math.floor((dateObj - start) / 86400000);
@@ -251,6 +304,7 @@ function computePlanetaryPowerHour(targetStr, personalDay, guaNum, lifePath, day
     isGeo: Boolean(userCoords)
   };
 }
+
 // --- 3. ДАННЫЕ РОДА, ВРЕМЕНИ РОЖДЕНИЯ И СБОРКА РАСЧЁТОВ ---
 const SURNAME_DESTINY_DATA = {
   1: { role: "Код Лидера и Первопроходца", essence: "Фамилия учит полагаться на себя, проявлять характер и строить собственную опору.", money: "Деньги приходят через личную инициативу и смелые решения.", love: "В отношениях важны уважение на равных и личное пространство." },
@@ -326,11 +380,10 @@ function calculateAll() {
   let targetVal = document.getElementById("target-date").value;
 
   if (!birthVal) return alert("Пожалуйста, укажите вашу дату рождения ✨");
-   if (!targetVal) {
+  if (!targetVal) {
     targetVal = getLocalDateStr();
     document.getElementById("target-date").value = targetVal;
   }
-
 
   const calc = computeNumerology(birthVal, targetVal, userName, gender);
   currentCalc = calc;
@@ -415,17 +468,31 @@ function calculateAll() {
   document.getElementById("day-lucky").textContent = dayInfo.lucky;
   document.getElementById("day-affirmation").textContent = `«${dayInfo.affirmation}»`;
 
+   const subBox = "background:rgba(10,6,24,0.55);border:1px solid rgba(247,207,120,0.18);border-radius:12px;padding:9px 11px;margin-top:8px;font-size:12.5px;line-height:1.45;color:#e8e0fa;";
+  const mExtra = typeof CYCLE_EXTRAS !== "undefined" ? CYCLE_EXTRAS[calc.personalMonth] : null;
   document.getElementById("month-badge").textContent = `Персональный месяц: ${calc.personalMonth}`;
   document.getElementById("month-title").textContent = monthInfo.month.split(":").shift();
-  document.getElementById("month-desc").textContent = monthInfo.month;
+  document.getElementById("month-desc").innerHTML =
+    `<div style="margin-bottom:6px;">${monthInfo.month}</div>` +
+    (mExtra ? `<div style="${subBox}"><strong style="color:var(--gold);">✅ Главный фокус:</strong> ${mExtra.action}<br><strong style="color:#fca5a5;">⚠️ Важно учесть:</strong> ${mExtra.avoid}</div>` : "");
 
+  const yExtra = typeof CYCLE_EXTRAS !== "undefined" ? CYCLE_EXTRAS[calc.personalYear] : null;
   document.getElementById("year-badge").textContent = `Персональный год: ${calc.personalYear}`;
   document.getElementById("year-title").textContent = yearInfo.year.split(":").shift();
-  document.getElementById("year-desc").textContent = yearInfo.year;
+  document.getElementById("year-desc").innerHTML =
+    `<div style="margin-bottom:6px;">${yearInfo.year}</div>` +
+    (yExtra ? `<div style="${subBox}"><strong style="color:var(--gold);">🚀 Стратегия года:</strong> ${yExtra.action}<br><strong style="color:#fca5a5;">🛡 Чего избегать:</strong> ${yExtra.avoid}</div>` : "");
 
+  const lpExtra = typeof LIFE_PATH_EXTRAS !== "undefined" ? LIFE_PATH_EXTRAS[calc.lifePath] : null;
   document.getElementById("lifepath-badge").textContent = `Код судьбы: ${calc.lifePath}`;
   document.getElementById("lifepath-title").textContent = lpInfo.title;
-  document.getElementById("lifepath-desc").textContent = lpInfo.desc;
+  document.getElementById("lifepath-desc").innerHTML =
+    `<div style="margin-bottom:6px;">${lpInfo.desc}</div>` +
+    (lpExtra ?
+      `<div style="${subBox}"><strong style="color:var(--gold);">✨ Главный дар и таланты:</strong> ${lpExtra.talent}</div>` +
+      `<div style="${subBox}"><strong style="color:var(--gold);">💰 Деньги и реализация:</strong> ${lpExtra.money}</div>` +
+      `<div style="${subBox}"><strong style="color:var(--gold);">❤️ Любовь и отношения:</strong> ${lpExtra.love}</div>` : "");
+
 
   const detailsList = new Array();
   for (let i = 1; i <= 9; i++) {
@@ -467,13 +534,20 @@ function calculateAll() {
     document.getElementById("karma-desc").textContent = `В вашей дате нет тяжёлых кармических долгов (13, 14, 16, 19). Главный урок на выбранную дату раскрывается через ${dayArc.name}: ${dayArc.text}`;
   }
 
-  if (calc.nameCodes) {
+   if (calc.nameCodes) {
+    const nExtra = typeof NAME_EXTRAS !== "undefined" ? NAME_EXTRAS[calc.nameCodes.nameNum] : "";
+    const sExtra = typeof NAME_EXTRAS !== "undefined" ? NAME_EXTRAS[calc.nameCodes.soulNum] : "";
+    const pExtra = typeof NAME_EXTRAS !== "undefined" ? NAME_EXTRAS[calc.nameCodes.persNum] : "";
     document.getElementById("name-code-badge").textContent = `Вибрация имени: ${userName}`;
     document.getElementById("name-code-title").textContent = `Код Имени (${calc.nameCodes.nameNum}) и Души (${calc.nameCodes.soulNum})`;
     document.getElementById("val-name-num").textContent = calc.nameCodes.nameNum;
     document.getElementById("val-soul-num").textContent = calc.nameCodes.soulNum;
     document.getElementById("val-pers-num").textContent = calc.nameCodes.persNum;
-    document.getElementById("name-code-desc").textContent = NAME_VIBRATION_DATA[calc.nameCodes.nameNum];
+    document.getElementById("name-code-desc").innerHTML =
+      `<div style="margin-bottom:6px;">${NAME_VIBRATION_DATA[calc.nameCodes.nameNum]}</div>` +
+      (nExtra ? `<div style="${subBox}"><strong style="color:var(--gold);">🗣 Число Имени (${calc.nameCodes.nameNum}) — проявление в мире:</strong> ${nExtra}</div>` : "") +
+      (sExtra ? `<div style="${subBox}"><strong style="color:var(--gold);">💫 Число Души (${calc.nameCodes.soulNum}) — внутренние желания:</strong> ${sExtra}</div>` : "") +
+      (pExtra ? `<div style="${subBox}"><strong style="color:var(--gold);">🎭 Число Личности (${calc.nameCodes.persNum}) — первое впечатление:</strong> ${pExtra}</div>` : "");
   } else {
     document.getElementById("name-code-badge").textContent = "Вибрация имени";
     document.getElementById("name-code-title").textContent = "Укажите имя выше для расчёта";
@@ -485,8 +559,11 @@ function calculateAll() {
 
   document.getElementById("gua-badge").textContent = `Число Гуа: ${calc.guaNum} (${gender === "female" ? "Женский расчёт" : "Мужской расчёт"})`;
   document.getElementById("gua-title").textContent = `Стихия: ${guaInfo.element} • ${guaInfo.group}`;
-  document.getElementById("gua-desc").textContent = `${guaInfo.desc} Счастливые направления: ${guaInfo.dirs}.`;
+  document.getElementById("gua-desc").innerHTML =
+    `<div style="margin-bottom:6px;">${guaInfo.desc}</div>` +
+    `<div style="${subBox}"><strong style="color:var(--gold);">🧭 Счастливые направления Фэн-шуй:</strong> ${guaInfo.dirs}.<br><span style="color:var(--muted);">Используйте эти стороны света для рабочего стола, изголовья кровати и важных переговоров.</span></div>`;
   document.getElementById("money-code-val").textContent = calc.moneyCode;
+
 
   const tarotEl = document.getElementById("tarot-card");
   if (tarotEl) tarotEl.classList.remove("flipped");
@@ -499,6 +576,7 @@ function calculateAll() {
 
   document.getElementById("welcome-box").classList.add("hidden");
   document.getElementById("main-content").classList.remove("hidden");
+  saveUserProfile();
   playMysticBowl();
 }
 // --- 5. КОД РОДА И СРАВНЕНИЕ ФАМИЛИЙ ---
@@ -506,6 +584,7 @@ function setDayFocus(focus, btnEl) {
   selectedFocus = focus;
   document.querySelectorAll(".focus-pill").forEach((b) => b.classList.remove("active"));
   if (btnEl) btnEl.classList.add("active");
+  saveUserProfile();
 }
 
 function applyProData() {
@@ -519,6 +598,7 @@ function applyProData() {
   if (vipBtn && (proData.surname || proData.patronymic || proData.birthTime || proData.maidenSurname)) {
     vipBtn.textContent = "🧬 Код Рода ✓";
   }
+  saveUserProfile();
   closeVipModal();
   const birthVal = document.getElementById("birth-date").value;
   if (!currentCalc && birthVal) calculateAll();
@@ -671,6 +751,7 @@ function closeVipModal(e) {
     document.getElementById("vip-modal").classList.add("hidden");
   }
 }
+
 // --- 7. ИИ-ОРАКУЛ, УТРЕННЯЯ СЕРИЯ И БЛАГОДАРНОСТЬ ---
 async function askOracleAI() {
   if (!currentCalc) return alert("Сначала нажмите «Рассчитать мой код судьбы» ✨");
@@ -991,6 +1072,7 @@ window.addEventListener("pointerdown", (e) => playStarTouch(e.clientX));
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
+
 // --- 10. АВТОЗАПРОС GPS ПРИ СТАРТЕ ---
 window.addEventListener("load", function() {
   try {
